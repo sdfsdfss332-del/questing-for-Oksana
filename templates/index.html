@@ -1,1 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Оксаны ❤️</title>
+<style>
+* { box-sizing: border-box; }
 
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd1dc, #ff8fab, #ffc2d1);
+    overflow-x: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,0.94);
+    max-width: 480px;
+    width: 100%;
+    padding: 35px 25px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 15px 45px #c94c7155;
+    animation: appear 1s ease;
+}
+
+h1 { color: #e84372; }
+
+p {
+    color: #885064;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.heart {
+    font-size: 55px;
+    animation: beat 1s infinite;
+}
+
+button {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px;
+    border: none;
+    border-radius: 18px;
+    background: #ff6f91;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    background: #e84372;
+    transform: scale(1.04);
+}
+
+#message {
+    color: #e84372;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="heart">❤️</div>
+    <h1>Для тебя, Оксана</h1>
+    <p id="question"></p>
+    <div id="answers"></div>
+    <div id="message"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        text: "Я тебе ещё нравлюсь?",
+        answers: ["Да ❤️", "Не знаю", "Нет"]
+    },
+    {
+        text: "Ты иногда скучаешь по нашим отношениям?",
+        answers: ["Да ❤️", "Иногда", "Нет"]
+    },
+    {
+        text: "Ты хотела бы попробовать всё заново?",
+        answers: ["Да ❤️", "Не уверена", "Нет"]
+    },
+    {
+        text: "Ты бы хотела со мной ещё встречаться?",
+        answers: ["Да ❤️", "Мне нужно подумать", "Нет"]
+    }
+];
+
+let current = 0;
+
+function showQuestion() {
+    document.getElementById("question").textContent =
+        questions[current].text;
+
+    const container = document.getElementById("answers");
+    container.innerHTML = "";
+
+    questions[current].answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.onclick = () => sendAnswer(answer);
+        container.appendChild(button);
+    });
+}
+
+async function sendAnswer(answer) {
+    try {
+        const response = await fetch("/answer", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                question: questions[current].text,
+                answer: answer
+            })
+        });
+
+        if (!response.ok) throw new Error("Ошибка отправки");
+    } catch (error) {
+        alert("Не удалось отправить ответ. Попробуй ещё раз.");
+        return;
+    }
+
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("question").textContent =
+            "Спасибо за искренность, Оксана ❤️";
+        document.getElementById("answers").innerHTML = "";
+        document.getElementById("message").textContent =
+            "Какой бы ни был твой ответ, я рад, что ты ответила.";
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 700);
+
+showQuestion();
+</script>
+</body>
+</html>
