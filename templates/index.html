@@ -1,184 +1,370 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для Оксаны ❤️</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
     min-height: 100vh;
+    padding: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ffd1dc, #ff8fab, #ffc2d1);
+    background: linear-gradient(135deg, #ffd6e3, #ff9fbd, #ffc5d6);
     overflow-x: hidden;
 }
 
 .card {
-    background: rgba(255,255,255,0.94);
-    max-width: 480px;
+    position: relative;
+    z-index: 2;
     width: 100%;
+    max-width: 470px;
     padding: 35px 25px;
-    border-radius: 28px;
     text-align: center;
-    box-shadow: 0 15px 45px #c94c7155;
-    animation: appear 1s ease;
-}
-
-h1 { color: #e84372; }
-
-p {
-    color: #885064;
-    font-size: 18px;
-    line-height: 1.5;
+    background: rgba(255,255,255,0.96);
+    border-radius: 30px;
+    box-shadow: 0 15px 50px rgba(190,50,100,0.22);
+    animation: appear 0.8s ease;
 }
 
 .heart {
-    font-size: 55px;
-    animation: beat 1s infinite;
+    font-size: 65px;
+    animation: heartbeat 1.3s infinite;
 }
 
-button {
-    display: block;
+h1 {
+    color: #e84372;
+    font-size: 29px;
+}
+
+.subtitle {
+    color: #986477;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.progress {
+    margin: 25px 0;
+    height: 8px;
+    border-radius: 10px;
+    background: #ffe1eb;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ff6590;
+    transition: width 0.4s;
+}
+
+#counter {
+    color: #c77b94;
+    font-size: 13px;
+}
+
+#question {
+    color: #d83e70;
+    font-size: 23px;
+    line-height: 1.4;
+    min-height: 65px;
+}
+
+.answers button {
     width: 100%;
-    margin: 12px 0;
     padding: 15px;
+    margin: 9px 0;
     border: none;
     border-radius: 18px;
-    background: #ff6f91;
+    background: #ff7198;
     color: white;
-    font-size: 17px;
+    font-size: 16px;
     cursor: pointer;
-    transition: .25s;
+    transition: 0.25s;
 }
 
-button:hover {
+.answers button:hover {
     background: #e84372;
-    transform: scale(1.04);
+    transform: scale(1.035);
+}
+
+.answers button:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 #message {
-    color: #e84372;
-    font-size: 19px;
-    font-weight: bold;
-}
-
-@keyframes beat {
-    50% { transform: scale(1.2); }
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    color: #d83e70;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-top: 15px;
 }
 
 .floating {
     position: fixed;
-    bottom: -30px;
-    animation: floatUp 7s linear infinite;
+    bottom: -40px;
+    z-index: 1;
     pointer-events: none;
+    animation: floatUp 8s linear forwards;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.17); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes floatUp {
-    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
+
 </style>
 </head>
+
 <body>
 
 <div class="card">
+
     <div class="heart">❤️</div>
-    <h1>Для тебя, Оксана</h1>
-    <p id="question"></p>
-    <div id="answers"></div>
+
+    <h1>Немного вопросов для тебя</h1>
+
+    <p class="subtitle">
+        Оксана, я хотел бы кое-что у тебя спросить.
+        Просто отвечай искренне. ❤️
+    </p>
+
+    <div class="progress">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div id="counter"></div>
+
+    <h2 id="question"></h2>
+
+    <div class="answers" id="answers"></div>
+
     <div id="message"></div>
+
 </div>
 
 <script>
+
 const questions = [
+
+    {
+        text: "Как у тебя дела?",
+        answers: [
+            "Всё хорошо ❤️",
+            "Нормально",
+            "Не очень"
+        ]
+    },
+
+    {
+        text: "Как настроение сегодня?",
+        answers: [
+            "Отличное 🥰",
+            "Нормальное",
+            "Грустное"
+        ]
+    },
+
+    {
+        text: "Ты иногда вспоминаешь обо мне?",
+        answers: [
+            "Да ❤️",
+            "Иногда",
+            "Бывает, но редко"
+        ]
+    },
+
     {
         text: "Я тебе ещё нравлюсь?",
-        answers: ["Да ❤️", "Не знаю", "Нет"]
+        answers: [
+            "Да ❤️",
+            "Не знаю",
+            "Нет"
+        ]
     },
+
     {
-        text: "Ты иногда скучаешь по нашим отношениям?",
-        answers: ["Да ❤️", "Иногда", "Нет"]
+        text: "Ты иногда скучаешь по тому, что было между нами?",
+        answers: [
+            "Да ❤️",
+            "Иногда",
+            "Нет"
+        ]
     },
+
     {
-        text: "Ты хотела бы попробовать всё заново?",
-        answers: ["Да ❤️", "Не уверена", "Нет"]
-    },
-    {
-        text: "Ты бы хотела со мной ещё встречаться?",
-        answers: ["Да ❤️", "Мне нужно подумать", "Нет"]
+        text: "А если бы у нас появился ещё один шанс... ты бы хотела попробовать снова быть вместе?",
+        answers: [
+            "Да, я бы хотела ❤️",
+            "Возможно, но мне нужно подумать",
+            "Не думаю"
+        ]
     }
+
 ];
 
 let current = 0;
+let sending = false;
 
 function showQuestion() {
-    document.getElementById("question").textContent =
-        questions[current].text;
+
+    const q = questions[current];
+
+    document.getElementById("question").textContent = q.text;
+
+    document.getElementById("counter").textContent =
+        "Вопрос " + (current + 1) + " из " + questions.length;
+
+    document.getElementById("progress").style.width =
+        (current / questions.length * 100) + "%";
 
     const container = document.getElementById("answers");
     container.innerHTML = "";
 
-    questions[current].answers.forEach(answer => {
+    document.getElementById("message").textContent = "";
+
+    q.answers.forEach(answer => {
+
         const button = document.createElement("button");
+
         button.textContent = answer;
-        button.onclick = () => sendAnswer(answer);
+
+        button.onclick = () => sendAnswer(answer, button);
+
         container.appendChild(button);
+
     });
+
 }
 
-async function sendAnswer(answer) {
+async function sendAnswer(answer, clickedButton) {
+
+    if (sending) return;
+
+    sending = true;
+
+    const buttons = document.querySelectorAll(".answers button");
+    buttons.forEach(button => button.disabled = true);
+
+    document.getElementById("message").textContent =
+        "Секундочку... ❤️";
+
     try {
+
         const response = await fetch("/answer", {
+
             method: "POST",
-            headers: {"Content-Type": "application/json"},
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
             body: JSON.stringify({
+
                 question: questions[current].text,
+
                 answer: answer
+
             })
+
         });
 
-        if (!response.ok) throw new Error("Ошибка отправки");
+        if (!response.ok) {
+            throw new Error("Не удалось отправить ответ");
+        }
+
+        current++;
+
+        if (current < questions.length) {
+
+            showQuestion();
+
+        } else {
+
+            document.getElementById("progress").style.width = "100%";
+
+            document.getElementById("counter").textContent =
+                "Все вопросы пройдены ❤️";
+
+            document.getElementById("question").textContent =
+                "Спасибо за искренность, Оксана! ❤️";
+
+            document.getElementById("answers").innerHTML = "";
+
+            document.getElementById("message").textContent =
+                "Я очень ценю твои ответы. Какой бы ни был твой выбор, спасибо, что уделила мне время. ❤️";
+
+        }
+
     } catch (error) {
-        alert("Не удалось отправить ответ. Попробуй ещё раз.");
-        return;
-    }
 
-    current++;
-
-    if (current < questions.length) {
-        showQuestion();
-    } else {
-        document.getElementById("question").textContent =
-            "Спасибо за искренность, Оксана ❤️";
-        document.getElementById("answers").innerHTML = "";
         document.getElementById("message").textContent =
-            "Какой бы ни был твой ответ, я рад, что ты ответила.";
+            "Не получилось отправить ответ. Попробуй ещё раз. ❤️";
+
+        buttons.forEach(button => button.disabled = false);
+
+        sending = false;
+
+        return;
+
     }
+
+    sending = false;
+
 }
 
 function createHeart() {
+
     const heart = document.createElement("div");
+
     heart.className = "floating";
-    heart.textContent = "❤️";
+
+    heart.textContent = ["❤️", "💕", "💗", "💖"][
+        Math.floor(Math.random() * 4)
+    ];
+
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 22) + "px";
+
     document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 7000);
+
+    setTimeout(() => heart.remove(), 8000);
+
 }
 
-setInterval(createHeart, 700);
+setInterval(createHeart, 650);
 
 showQuestion();
+
 </script>
+
 </body>
 </html>
