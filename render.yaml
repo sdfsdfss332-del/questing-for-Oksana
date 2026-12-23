@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: questioning-for-oksana
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
